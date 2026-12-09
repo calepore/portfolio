@@ -43,7 +43,7 @@
 
     <!-- SOBRE MÍ -->
     <section class="about" id="sobre-mi">
-      <h2 data-reveal class="about-big">Un poco sobre mí</h2>
+      <h2 data-reveal data-split class="about-big">Un poco sobre mí</h2>
       <div class="about-cols">
         <div data-reveal class="about-text">
           <p class="about-lead">Soy Candelaria Lépore, Licenciada en Diseño en Comunicación Visual en FADU Udelar y hace 2 años trabajo en agencias de publicidad como diseñadora gráfica. Me interesa dar el salto al mundo del UX, combinar diseño visual y UX writing para que cada pieza tenga una jerarquía clara, reduzca la fricción y lleve al usuario a la acción.</p>
@@ -116,7 +116,7 @@
         <p class="label">01 · Contenido para redes</p>
         <p class="label">SURA Seguros · Publicis Impetu · 2026</p>
       </div>
-      <h2 data-reveal class="sura-title">SURA Wrapped</h2>
+      <h2 data-reveal data-split class="sura-title">SURA Wrapped</h2>
       <div data-reveal class="sura-intro">
         <figure class="sura-player">
           <video src="assets/sura/sura-wrapped.mp4" poster="assets/sura/sura-wrapped-poster.webp" muted loop playsinline controls preload="none" aria-label="SURA Wrapped, secuencia completa de 11 placas animadas"></video>
@@ -185,7 +185,7 @@
         <p class="label">02 · Caso de estudio</p>
         <p class="label">Trabajo integral · Experiencia omnicanal · 2025</p>
       </div>
-      <h2 data-reveal class="cinnabon-title">Cinnabon</h2>
+      <h2 data-reveal data-split class="cinnabon-title">Cinnabon</h2>
       <div data-reveal class="cinnabon-intro">
         <div class="cinnabon-goal">
           <p class="label">Objetivo · Conversión</p>
@@ -212,7 +212,14 @@
         </li>
       </ol>
 
-      <p class="label cin-group">01 · Expectativa — Antes de abrir</p>
+      <nav class="cin-track" aria-label="Etapas del proyecto">
+        <a href="#cin-exp"><span>01</span> Expectativa</a>
+        <a href="#cin-lan"><span>02</span> Lanzamiento</a>
+        <a href="#cin-fid"><span>03</span> Fidelización</a>
+        <span class="cin-track-bar" aria-hidden="true"></span>
+      </nav>
+
+      <p class="label cin-group" id="cin-exp">01 · Expectativa — Antes de abrir</p>
       <div class="cin-block">
         <div class="cin-sub">
           <h3>Algo delicioso está llegando</h3>
@@ -242,7 +249,7 @@
         <p class="label cin-caption">Stickers · Kit para influencers</p>
       </div>
 
-      <p class="label cin-group">02 · Lanzamiento — Apertura y punto de venta</p>
+      <p class="label cin-group" id="cin-lan">02 · Lanzamiento — Apertura y punto de venta</p>
       <div class="cin-block">
         <div class="cin-sub">
           <h3>Gran apertura en Punta Carretas Shopping</h3>
@@ -353,7 +360,7 @@
         </div>
       </div>
 
-      <p class="label cin-group">03 · Fidelización — Redes, delivery y campañas</p>
+      <p class="label cin-group" id="cin-fid">03 · Fidelización — Redes, delivery y campañas</p>
       <div class="cin-block">
         <div class="cin-sub">
           <h3>Llegada del delivery</h3>
@@ -506,7 +513,7 @@
     <div class="row">
       <p class="label">05 · Contacto</p>
     </div>
-    <p data-reveal class="contact-big">¿Diseñamos la próxima experiencia?</p>
+    <p data-reveal data-split class="contact-big">¿Diseñamos la próxima experiencia?</p>
     <div data-reveal class="contact-cols">
       <a class="contact-link" href="mailto:acentouy@gmail.com"><span class="label">Mail</span>acentouy@gmail.com</a>
       <a class="contact-link" href="https://wa.me/59891732977" target="_blank" rel="noopener"><span class="label">WhatsApp</span>091 732 977</a>
