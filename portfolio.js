@@ -28,6 +28,32 @@
     reveal.forEach(function (el) { el.classList.add("is-in"); });
   }
 
+  // SURA Wrapped: la secuencia se reproduce al verse; cada placa, al pasar el mouse
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  var seq = document.querySelector(".sura-player video");
+  if (seq && !reduce && "IntersectionObserver" in window) {
+    var seqIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { if (!seq.dataset.started || !seq.dataset.paused) play(seq); seq.dataset.started = 1; }
+        else if (!seq.paused) seq.pause();
+      });
+    }, { threshold: 0.4 });
+    seqIo.observe(seq);
+  }
+  document.querySelectorAll(".sura-card video").forEach(function (v) {
+    var card = v.closest(".sura-card");
+    card.addEventListener("mouseenter", function () { play(v); });
+    card.addEventListener("mouseleave", function () { v.pause(); v.currentTime = 0; });
+  });
+  if (!reduce && "IntersectionObserver" in window && window.matchMedia("(hover: none)").matches) {
+    // en celular no hay mouse: cada placa se anima cuando entra en pantalla
+    var cardIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); });
+    }, { threshold: 0.6 });
+    document.querySelectorAll(".sura-card video").forEach(function (v) { cardIo.observe(v); });
+  }
+
   // Presentaciones de proyectos (mismas que la web de Acento)
   var caseDialog = document.querySelector(".case");
   if (caseDialog && caseDialog.showModal) {
